@@ -17,11 +17,11 @@ android {
   compileSdkVersion = "android-36"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2"
+    applicationId = "juloo.keyboard2.mod"
     minSdk = 21
     targetSdk { version = release(36) }
     versionCode = 58
-    versionName = "2.2.1"
+    versionName = "1.1.1"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
@@ -39,10 +39,10 @@ android {
   }
 
   externalNativeBuild {
-    ndkBuild {
+   ndkBuild {
       path = file("vendor/Android.mk")
     }
-  }
+ }
 
   signingConfigs {
     // Debug builds will always be signed. If no environment variables are set, a default

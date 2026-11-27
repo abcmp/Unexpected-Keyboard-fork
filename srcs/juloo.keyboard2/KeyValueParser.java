@@ -41,6 +41,9 @@ public final class KeyValueParser
     if (symbol_ends == input_len) // String key
       return KeyValue.makeStringKey(input);
     String symbol = input.substring(0, symbol_ends);
+    String payload = input.substring(symbol_ends + 1);
+    if (payload.startsWith("intent:"))
+      return KeyValue.makeIntentKey(symbol, payload, 0);
     init();
     Matcher m = KEYDEF_TOKEN.matcher(input);
     m.region(symbol_ends + 1, input_len);

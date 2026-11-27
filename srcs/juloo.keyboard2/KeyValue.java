@@ -107,6 +107,7 @@ public final class KeyValue implements Comparable<KeyValue>
     Slider, // [_payload] is a [KeyValue.Slider], value is slider repeatition.
     Macro, // [_payload] is a [KeyValue.Macro], value is unused.
     Stateful, // [_payload] is a [KeyValue.Stateful], value is the query.
+    Intent, // [_payload] is a [KeyValue.IntentPayload], value is unused.
   }
 
   private static final int FLAGS_OFFSET = 20;
@@ -239,6 +240,12 @@ public final class KeyValue implements Comparable<KeyValue>
   public KeyValue[] getMacro()
   {
     return ((Macro)_payload).keys;
+  }
+
+  /** Defined only when [getKind() == Kind.Intent]. */
+  public String getIntentUri()
+  {
+    return ((IntentPayload)_payload).uri;
   }
 
   /** Defined only when [getKind() == Kind.Stateful]. */
@@ -509,6 +516,13 @@ public final class KeyValue implements Comparable<KeyValue>
     if (symbol.length() > 1)
       flags |= FLAG_SMALLER_FONT;
     return new KeyValue(new Macro(keys, symbol), Kind.Macro, 0, flags);
+  }
+
+  public static KeyValue makeIntentKey(String symbol, String uri, int flags)
+  {
+    if (symbol.length() > 1)
+      flags |= FLAG_SMALLER_FONT;
+    return new KeyValue(new IntentPayload(uri, symbol), Kind.Intent, 0, flags);
   }
 
   /** Make a modifier key for passing to [KeyModifier]. */
@@ -930,6 +944,31 @@ public final class KeyValue implements Comparable<KeyValue>
         if (d != 0) return d;
       }
       return _symbol.compareTo(snd._symbol);
+    }
+  };
+
+  public static final class IntentPayload implements Comparable<IntentPayload>, Describe
+  {
+    public final String uri;
+    private final String _symbol;
+
+    public IntentPayload(String uri_, String sym_)
+    {
+      uri = uri_;
+      _symbol = sym_;
+    }
+
+    @Override
+    public String toString() { return _symbol; }
+
+    @Override
+    public String describe() { return uri; }
+
+    @Override
+    public int compareTo(IntentPayload snd)
+    {
+      int d = uri.compareTo(snd.uri);
+      return (d != 0) ? d : _symbol.compareTo(snd._symbol);
     }
   };
 

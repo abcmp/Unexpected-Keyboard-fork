@@ -119,6 +119,8 @@ public final class KeyEventHandler
       case Slider: handle_slider(key.getSlider(), key.getSliderRepeat(), false); break;
       case Macro: evaluate_macro(key.getMacro()); break;
       case Stateful: handle_stateful(key.getStateful()); break;
+              case Intent: _recv.start_intent(key.getIntentUri()); break;
+
     }
     update_meta_state(old_mods);
     _last_action = _next_last_action;
@@ -594,6 +596,8 @@ public final class KeyEventHandler
     public void selection_state_changed(boolean selection_is_ongoing);
     public InputConnection getCurrentInputConnection();
     public Handler getHandler();
+    public void start_intent(String uri);
+
   }
 
   class Autocapitalisation_callback implements Autocapitalisation.Callback

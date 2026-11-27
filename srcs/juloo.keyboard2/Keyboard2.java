@@ -428,6 +428,17 @@ public class Keyboard2 extends InputMethodService
   public class Receiver implements KeyEventHandler.IReceiver,
          KeyValue.Stateful.Symbol_provider, DictionarySwitcher.Callback
   {
+    public void start_intent(String uri)
+    {
+      try
+      {
+        Intent intent = Intent.parseUri(uri, Intent.URI_INTENT_SCHEME);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+      }
+      catch (Exception e) {}
+    }
+
     public void handle_event_key(KeyValue.Event ev)
     {
       switch (ev)

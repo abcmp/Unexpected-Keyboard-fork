@@ -1,0 +1,6 @@
+version: "1"
+rules:
+  - base: custom-build
+    upstream: Julow:master
+    mergeMethod: merge
+    mergeUnstable: true

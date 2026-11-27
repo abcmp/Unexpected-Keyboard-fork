@@ -1,0 +1,38 @@
+name: Sync Upstream
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout custom-build
+        uses: actions/checkout@v4
+        with:
+          ref: custom-build
+          fetch-depth: 0
+
+      - name: Merge upstream updates and trigger build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Julow/Unexpected-Keyboard.git
+          git fetch upstream master
+          BEFORE=$(git rev-parse HEAD)
+          git merge upstream/master --no-edit
+          AFTER=$(git rev-parse HEAD)
+          if [ "$BEFORE" != "$AFTER" ]; then
+            git push origin custom-build
+            gh workflow run build-apk.yml --ref custom-build
+          else
+            echo "Already up to date with Julow/Unexpected-Keyboard."
+          fi

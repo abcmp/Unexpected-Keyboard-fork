@@ -17,7 +17,7 @@ android {
   compileSdkVersion = "android-36"
 
   defaultConfig {
-    applicationId = "juloo.keyboard2.mod"
+    applicationId = "com.android.keyboard"
     minSdk = 21
     targetSdk { version = release(36) }
     val buildNum = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1

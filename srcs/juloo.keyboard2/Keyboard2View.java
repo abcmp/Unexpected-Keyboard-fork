@@ -160,6 +160,7 @@ public class Keyboard2View extends View
     _config.handler.key_down(k, isSwipe);
     invalidate();
     vibrate();
+    SoundCompat.play(getContext(), _config, k);
   }
 
   public void onPointerUp(KeyValue k, Pointers.Modifiers mods)

@@ -50,6 +50,8 @@ public final class Config
   public boolean vibrate_custom;
   // Control the vibration if [vibrate_custom] is true.
   public long vibrate_duration;
+  public boolean sound_enabled;
+  public int sound_volume;
   public long longPressTimeout;
   public long longPressInterval;
   public boolean keyrepeat_enabled;
@@ -162,6 +164,8 @@ public final class Config
     slide_step_px = slider_sensitivity * swipe_scaling;
     vibrate_custom = _prefs.getBoolean("vibrate_custom", false);
     vibrate_duration = _prefs.getInt("vibrate_duration", 20);
+    sound_enabled = _prefs.getBoolean("sound_enabled", true);
+    sound_volume = _prefs.getInt("sound_volume", 70);
     longPressTimeout = _prefs.getInt("longpress_timeout", 600);
     longPressInterval = _prefs.getInt("longpress_interval", 65);
     keyrepeat_enabled = _prefs.getBoolean("keyrepeat_enabled", true);

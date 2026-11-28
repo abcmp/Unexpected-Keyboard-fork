@@ -1,7 +1,6 @@
 package juloo.keyboard2;
 
 import android.content.Context;
-import android.media.AudioManager;
 import android.os.Build.VERSION;
 import android.os.Vibrator;
 import android.os.VibrationEffect;
@@ -22,7 +21,6 @@ public final class VibratorCompat
     switch (mode)
     {
       case TAP:
-        play_click_sound(v);
         if (config.vibrate_custom)
           vibrator_vibrate(v, config.vibrate_duration);
         else
@@ -40,23 +38,6 @@ public final class VibratorCompat
       case NONE:
         break;
     }
-  }
-
-  static AudioManager audio_service = null;
-
-  static void play_click_sound(View v)
-  {
-    try
-    {
-      if (audio_service == null)
-      {
-        audio_service =
-          (AudioManager)v.getContext().getSystemService(Context.AUDIO_SERVICE);
-      }
-      if (audio_service != null)
-        audio_service.playSoundEffect(AudioManager.FX_KEY_CLICK);
-    }
-    catch (Exception e) {}
   }
 
   /** Use the older [Vibrator] when the newer API is not available or the user

@@ -20,8 +20,9 @@ android {
     applicationId = "juloo.keyboard2.mod"
     minSdk = 21
     targetSdk { version = release(36) }
-    versionCode = 58
-    versionName = "1.1.1"
+    val buildNum = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+    versionCode = 58 + buildNum
+    versionName = "1.1.${1 + buildNum}"
     vectorDrawables.generatedDensities() // Reproducibility
   }
 
